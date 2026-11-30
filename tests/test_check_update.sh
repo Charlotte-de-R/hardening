@@ -265,6 +265,9 @@ run_mapping_test "registry path and tag mapping" "ghcr.io/org/vaultwarden:v1.0.0
 # 12. alloy (STRIP_V=false)
 run_mapping_test "alloy mapping" "alloy" "grafana/alloy" "v1.0.0"
 
+# 13. homeassistant (STRIP_V=false)
+run_mapping_test "homeassistant mapping" "homeassistant" "home-assistant/core" "v1.0.0"
+
 
 # --- Docker pull failure tests ---
 run_docker_pull_failure_test() {

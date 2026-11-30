@@ -35,6 +35,7 @@
 │   ├── alloy/
 │   ├── crowdsec/
 │   ├── cryptpad/
+│   ├── homeassistant/
 │   ├── immich-machine-learning/
 │   ├── immich-postgres/
 │   ├── immich-redis/
