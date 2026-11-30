@@ -191,6 +191,9 @@ case "$IMAGE_NAME" in
   alloy)
     REPO="grafana/alloy"
     ;;
+  homeassistant)
+    REPO="home-assistant/core"
+    ;;
   cryptpad)
     REPO="cryptpad/cryptpad"
     ;;
@@ -368,6 +371,9 @@ elif [[ -n "$REPO" ]]; then
     case "$IMAGE_NAME" in
       crowdsec)
         BASE_IMAGE_REF="ghcr.io/crowdsecurity/crowdsec:${DESIRED_VER}"
+        ;;
+      homeassistant)
+        BASE_IMAGE_REF="ghcr.io/home-assistant/home-assistant:${DESIRED_VER}"
         ;;
       portainer)
         BASE_IMAGE_REF="portainer/portainer-ce:${DESIRED_VER}"

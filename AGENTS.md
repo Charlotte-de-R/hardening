@@ -18,6 +18,7 @@ AI エージェントは、本ガイドラインに従って設計思想を損�
 │   ├── alloy/
 │   ├── crowdsec/
 │   ├── cryptpad/
+│   ├── homeassistant/
 │   ├── immich-machine-learning/   # Python 仮想環境 (/opt/venv)
 │   ├── immich-postgres/
 │   ├── immich-redis/
