@@ -9,6 +9,12 @@ LABEL org.opencontainers.image.version="${APP_VERSION}"
 
 ARG CACHEBUST=1
 
+# Home Assistant は Python 依存のバージョンを package_constraints.txt で固定しており、
+# venv を持たずシステム Python に本体が入っているため、共通ブロックの pip アップグレードは
+# このイメージでは除外する。pip コマンドを退避してブロック内ステップをスキップさせ、
+# ブロック後に復元する（シンボリックリンクは mv でそのまま保持する）。
+RUN if [ -e /usr/local/bin/pip ] || [ -L /usr/local/bin/pip ]; then mv /usr/local/bin/pip /usr/local/bin/pip.hardening-aside; fi && \
+    if [ -e /usr/local/bin/pip3 ] || [ -L /usr/local/bin/pip3 ]; then mv /usr/local/bin/pip3 /usr/local/bin/pip3.hardening-aside; fi
 # --- COMMON HARDENING START (DO NOT EDIT MANUALLY) ---
 ARG CACHEBUST=1
 RUN echo "Cache bust: $CACHEBUST" && \
@@ -58,3 +64,6 @@ RUN echo "Cache bust: $CACHEBUST" && \
     (find /var/lib/apt/lists -type f -delete 2>/dev/null || true) && \
     (rm -rf /usr/share/doc/* /usr/share/man/* /usr/share/info/* /var/cache/debconf/* 2>/dev/null || true)
 # --- COMMON HARDENING END ---
+# 退避した pip コマンドを復元する
+RUN if [ -e /usr/local/bin/pip.hardening-aside ] || [ -L /usr/local/bin/pip.hardening-aside ]; then mv /usr/local/bin/pip.hardening-aside /usr/local/bin/pip; fi && \
+    if [ -e /usr/local/bin/pip3.hardening-aside ] || [ -L /usr/local/bin/pip3.hardening-aside ]; then mv /usr/local/bin/pip3.hardening-aside /usr/local/bin/pip3; fi

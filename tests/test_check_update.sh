@@ -47,6 +47,9 @@ case "$*" in
   *hub.docker.com/v2/repositories/library/mariadb/tags*)
     echo '{"results":[{"name":"12.0.1"},{"name":"12.1.0"}]}'
     ;;
+  *api.github.com/repos/home-assistant/core/*)
+    echo '{"tag_name": "2026.11.3"}'
+    ;;
   *api.github.com/repos/*)
     echo '{"tag_name": "v1.0.0"}'
     ;;
@@ -266,7 +269,7 @@ run_mapping_test "registry path and tag mapping" "ghcr.io/org/vaultwarden:v1.0.0
 run_mapping_test "alloy mapping" "alloy" "grafana/alloy" "v1.0.0"
 
 # 13. homeassistant (STRIP_V=false)
-run_mapping_test "homeassistant mapping" "homeassistant" "home-assistant/core" "v1.0.0"
+run_mapping_test "homeassistant mapping" "homeassistant" "home-assistant/core" "2026.11.3"
 
 
 # --- Docker pull failure tests ---
