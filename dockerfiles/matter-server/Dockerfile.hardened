@@ -1,20 +1,16 @@
-ARG APP_VERSION="8.1.2"
+ARG APP_VERSION="1.6.1"
 
-# Matter Server (Home Assistant の Matter 統合用サーバー)
-FROM ghcr.io/matter-js/python-matter-server:${APP_VERSION}
-USER root
+# Matter Server (Home Assistant の Matter 統合用サーバー、matter.js 版)
+FROM ghcr.io/matter-js/matterjs-server:${APP_VERSION}
 
 ARG APP_VERSION
 LABEL org.opencontainers.image.version="${APP_VERSION}"
 
 ARG CACHEBUST=1
 
-# python-matter-server は venv を持たずシステム Python (/usr/local) に本体と依存が入っており、
-# 依存バージョンは上流リリースで固定されるため、共通ブロックの pip アップグレードは
-# このイメージでは除外する。pip コマンドを退避してブロック内ステップをスキップさせ、
-# ブロック後に復元する（シンボリックリンクは mv でそのまま保持する）。
-RUN if [ -e /usr/local/bin/pip ] || [ -L /usr/local/bin/pip ]; then mv /usr/local/bin/pip /usr/local/bin/pip.hardening-aside; fi && \
-    if [ -e /usr/local/bin/pip3 ] || [ -L /usr/local/bin/pip3 ]; then mv /usr/local/bin/pip3 /usr/local/bin/pip3.hardening-aside; fi
+# 上流の実行ユーザーは 1000:1000。堅牢化ブロック（apt 更新等）には root が必要なため、
+# ブロックの間だけ root に切り替え、ブロック後に上流のユーザーへ戻す。
+USER root
 # --- COMMON HARDENING START (DO NOT EDIT MANUALLY) ---
 ARG CACHEBUST=1
 RUN echo "Cache bust: $CACHEBUST" && \
@@ -64,6 +60,4 @@ RUN echo "Cache bust: $CACHEBUST" && \
     (find /var/lib/apt/lists -type f -delete 2>/dev/null || true) && \
     (rm -rf /usr/share/doc/* /usr/share/man/* /usr/share/info/* /var/cache/debconf/* 2>/dev/null || true)
 # --- COMMON HARDENING END ---
-# 退避した pip コマンドを復元する
-RUN if [ -e /usr/local/bin/pip.hardening-aside ] || [ -L /usr/local/bin/pip.hardening-aside ]; then mv /usr/local/bin/pip.hardening-aside /usr/local/bin/pip; fi && \
-    if [ -e /usr/local/bin/pip3.hardening-aside ] || [ -L /usr/local/bin/pip3.hardening-aside ]; then mv /usr/local/bin/pip3.hardening-aside /usr/local/bin/pip3; fi
+USER 1000:1000

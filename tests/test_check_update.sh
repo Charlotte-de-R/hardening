@@ -50,8 +50,8 @@ case "$*" in
   *api.github.com/repos/home-assistant/core/*)
     echo '{"tag_name": "2026.11.3"}'
     ;;
-  *api.github.com/repos/matter-js/python-matter-server/*)
-    echo '{"tag_name": "8.1.2"}'
+  *api.github.com/repos/matter-js/matterjs-server/*)
+    echo '{"tag_name": "v1.6.1"}'
     ;;
   *api.github.com/repos/*)
     echo '{"tag_name": "v1.0.0"}'
@@ -274,8 +274,8 @@ run_mapping_test "alloy mapping" "alloy" "grafana/alloy" "v1.0.0"
 # 13. homeassistant (STRIP_V=false)
 run_mapping_test "homeassistant mapping" "homeassistant" "home-assistant/core" "2026.11.3"
 
-# 14. matter-server (STRIP_V=false)
-run_mapping_test "matter-server mapping" "matter-server" "matter-js/python-matter-server" "8.1.2"
+# 14. matter-server (STRIP_V=true)
+run_mapping_test "matter-server mapping" "matter-server" "matter-js/matterjs-server" "1.6.1"
 
 
 # --- Docker pull failure tests ---
