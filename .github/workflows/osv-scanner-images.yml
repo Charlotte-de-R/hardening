@@ -50,6 +50,7 @@ jobs:
           - socket-proxy
           - alloy
           - homeassistant
+          - matter-server
           - immich-server
           - immich-machine-learning
           - immich-redis

@@ -64,6 +64,8 @@ jobs:
             context: ./dockerfiles/alloy
           - name: homeassistant
             context: ./dockerfiles/homeassistant
+          - name: matter-server
+            context: ./dockerfiles/matter-server
           - name: tetragon
             context: ./dockerfiles/tetragon
           - name: cryptpad

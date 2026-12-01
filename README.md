@@ -41,6 +41,7 @@
 │   ├── immich-redis/
 │   ├── immich-server/
 │   ├── mariadb/
+│   ├── matter-server/
 │   ├── nextcloud/
 │   ├── portainer/
 │   ├── socket-proxy/
