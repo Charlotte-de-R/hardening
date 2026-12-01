@@ -194,6 +194,10 @@ case "$IMAGE_NAME" in
   homeassistant)
     REPO="home-assistant/core"
     ;;
+  matter-server)
+    REPO="matter-js/matterjs-server"
+    STRIP_V=true
+    ;;
   cryptpad)
     REPO="cryptpad/cryptpad"
     ;;
@@ -374,6 +378,9 @@ elif [[ -n "$REPO" ]]; then
         ;;
       homeassistant)
         BASE_IMAGE_REF="ghcr.io/home-assistant/home-assistant:${DESIRED_VER}"
+        ;;
+      matter-server)
+        BASE_IMAGE_REF="ghcr.io/matter-js/matterjs-server:${DESIRED_VER}"
         ;;
       portainer)
         BASE_IMAGE_REF="portainer/portainer-ce:${DESIRED_VER}"

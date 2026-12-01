@@ -24,6 +24,7 @@ AI エージェントは、本ガイドラインに従って設計思想を損�
 │   ├── immich-redis/
 │   ├── immich-server/             # Node.js (pnpm) + C++ 画像ライブラリ
 │   ├── mariadb/
+│   ├── matter-server/
 │   ├── nextcloud/                 # sid 更新除外（Apache MPM 競合対策）
 │   ├── portainer/                 # Go アプリ再ビルド + Docker CLI 更新
 │   ├── socket-proxy/
