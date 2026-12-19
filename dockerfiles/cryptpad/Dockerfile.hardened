@@ -11,6 +11,8 @@ LABEL org.opencontainers.image.version="${APP_VERSION}"
 
 # Update packages using the package manager provided by the upstream base image.
 # CryptPad's base image is not guaranteed to be Alpine, so do not assume apk exists.
+ARG CACHEBUST=1
+RUN echo "Cache bust: $CACHEBUST"
 RUN set -eu; \
     if command -v apk >/dev/null 2>&1; then \
         apk update && \
