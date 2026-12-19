@@ -34,6 +34,8 @@ LABEL org.opencontainers.image.description="CrowdSec - IPS/IDS (hardened & compl
 # ★ Ultimate OS-Level Hardening: musl, openssl, zlib, rsync の脆弱性を解消
 # CrowdSecのベースイメージがAlpineの場合、強制的にEdgeリポジトリ(最新開発版)へ書き換えてOSコアをごっそり最新化します。
 # 万が一将来Debianベースに変更されても動作する防弾仕様です。
+ARG CACHEBUST=1
+RUN echo "Cache bust: $CACHEBUST"
 RUN if [ -f /sbin/apk ]; then \
         echo "https://dl-cdn.alpinelinux.org/alpine/edge/main" > /etc/apk/repositories && \
         echo "https://dl-cdn.alpinelinux.org/alpine/edge/community" >> /etc/apk/repositories && \

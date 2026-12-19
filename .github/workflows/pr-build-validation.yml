@@ -141,6 +141,15 @@ jobs:
             fi
           fi
 
+          # Bust the upgrade-layer cache once a day so apt/apk upgrade
+          # re-runs when a build happens on a new day. The static default
+          # ARG CACHEBUST=1 never changes, so without this the layer stays
+          # CACHED (SHB #621 mariadb) and security updates are not picked up.
+          if [[ -n "$BUILD_ARGS" ]]; then
+            BUILD_ARGS+=$'\n'
+          fi
+          BUILD_ARGS+="CACHEBUST=$(date -u +%Y-%m-%d)"
+
           {
             echo "args<<BUILD_ARGS_EOF"
             echo "$BUILD_ARGS"

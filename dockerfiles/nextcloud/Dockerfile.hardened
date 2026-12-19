@@ -12,7 +12,12 @@ LABEL org.opencontainers.image.description="Nextcloud (safe hardened)"
 ENV DEBIAN_FRONTEND=noninteractive
 
 # --- 最小限のみ（絶対安全ライン） ---
+ARG CACHEBUST=1
+RUN echo "Cache bust: $CACHEBUST"
 RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        -o Dpkg::Options::="--force-confold" \
+        --only-upgrade apache2 apache2-bin apache2-data apache2-utils && \
     apt-get install -y --no-install-recommends \
         ca-certificates \
         tzdata && \
