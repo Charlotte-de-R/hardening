@@ -18,6 +18,7 @@ ALL_TARGETS=(
     "dockerfiles/alloy/Dockerfile.hardened"
     "dockerfiles/homeassistant/Dockerfile.hardened"
     "dockerfiles/matter-server/Dockerfile.hardened"
+    "dockerfiles/gluetun/Dockerfile.hardened"
     "dockerfiles/tetragon/Dockerfile.hardened"
     "dockerfiles/cryptpad/Dockerfile.hardened"
     "dockerfiles/portainer/Dockerfile.hardened"

@@ -198,6 +198,9 @@ case "$IMAGE_NAME" in
     REPO="matter-js/matterjs-server"
     STRIP_V=true
     ;;
+  gluetun)
+    REPO="passteque/gluetun"
+    ;;
   cryptpad)
     REPO="cryptpad/cryptpad"
     ;;
@@ -381,6 +384,9 @@ elif [[ -n "$REPO" ]]; then
         ;;
       matter-server)
         BASE_IMAGE_REF="ghcr.io/matter-js/matterjs-server:${DESIRED_VER}"
+        ;;
+      gluetun)
+        BASE_IMAGE_REF="ghcr.io/qdm12/gluetun:${DESIRED_VER}"
         ;;
       portainer)
         BASE_IMAGE_REF="portainer/portainer-ce:${DESIRED_VER}"
