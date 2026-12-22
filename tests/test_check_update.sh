@@ -55,7 +55,6 @@ case "$*" in
     ;;
   *api.github.com/repos/passteque/gluetun/*)
     echo '{"tag_name": "v3.41.3"}'
-
     ;;
   *api.github.com/repos/*)
     echo '{"tag_name": "v1.0.0"}'
