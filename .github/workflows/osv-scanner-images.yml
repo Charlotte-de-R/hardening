@@ -51,6 +51,7 @@ jobs:
           - alloy
           - homeassistant
           - matter-server
+          - gluetun
           - immich-server
           - immich-machine-learning
           - immich-redis

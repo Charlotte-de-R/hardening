@@ -53,6 +53,10 @@ case "$*" in
   *api.github.com/repos/matter-js/matterjs-server/*)
     echo '{"tag_name": "v1.6.1"}'
     ;;
+  *api.github.com/repos/passteque/gluetun/*)
+    echo '{"tag_name": "v3.41.3"}'
+
+    ;;
   *api.github.com/repos/*)
     echo '{"tag_name": "v1.0.0"}'
     ;;
@@ -276,6 +280,9 @@ run_mapping_test "homeassistant mapping" "homeassistant" "home-assistant/core" "
 
 # 14. matter-server (STRIP_V=true)
 run_mapping_test "matter-server mapping" "matter-server" "matter-js/matterjs-server" "1.6.1"
+
+# 15. gluetun (STRIP_V=false, source repo and image name differ)
+run_mapping_test "gluetun mapping" "gluetun" "passteque/gluetun" "v3.41.3"
 
 
 # --- Docker pull failure tests ---
