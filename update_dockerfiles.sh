@@ -6,6 +6,9 @@ UNIVERSAL_SNIPPET=$(cat templates/universal_hardening.txt)
 ALL_TARGETS=(
     # Nextcloud excludes universal_hardening as sid upgrade breaks Apache (exit 137)
     # "dockerfiles/nextcloud/Dockerfile.hardened"
+    # Gluetun excludes universal_hardening to keep apk upgrade fail-closed and
+    # avoid adding unused libraries to the VPN gateway (NET_ADMIN); CACHEBUST is managed manually
+    # "dockerfiles/gluetun/Dockerfile.hardened"
     "dockerfiles/immich-server/Dockerfile.hardened"
     "dockerfiles/immich-machine-learning/Dockerfile.hardened"
     "dockerfiles/immich-postgres/Dockerfile.hardened"
@@ -18,7 +21,6 @@ ALL_TARGETS=(
     "dockerfiles/alloy/Dockerfile.hardened"
     "dockerfiles/homeassistant/Dockerfile.hardened"
     "dockerfiles/matter-server/Dockerfile.hardened"
-    "dockerfiles/gluetun/Dockerfile.hardened"
     "dockerfiles/tetragon/Dockerfile.hardened"
     "dockerfiles/cryptpad/Dockerfile.hardened"
     "dockerfiles/portainer/Dockerfile.hardened"

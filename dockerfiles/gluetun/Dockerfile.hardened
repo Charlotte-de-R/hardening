@@ -7,16 +7,19 @@ ARG APP_VERSION
 LABEL org.opencontainers.image.version="${APP_VERSION}"
 
 # Hardening Strategy:
-# - apk upgrade: Alpine Linux全体の更新（共通テンプレート）
+# - apk upgrade: Alpine Linux全体の更新（手動管理。共通テンプレート対象外）
 # - ENTRYPOINT / HEALTHCHECK は上流定義を維持（/gluetun-entrypoint）
 # - root 前提（iptables/ルーティング操作のため）。権限は compose 側の NET_ADMIN と cap_drop で絞る
 
-# --- COMMON HARDENING START (DO NOT EDIT MANUALLY) ---
+# --- Manual hardening (template exception) ---
 # 🏔️ Alpine Linux Hardening
-# ⚠️ WARNING: このブロックは update_dockerfiles.sh で自動更新されます
+# ⚠️ このブロックは手動管理です（共通テンプレート対象外。update_dockerfiles.sh の ALL_TARGETS から除外）
+# 理由: apk upgrade の失敗時に fail-closed を維持し、不要なライブラリ追加を避けるため。CACHEBUST も手動で更新します
 # 🔒 セキュリティ: Alpine パッケージを最新版に更新し、脆弱性を修正
 # 📦 パッケージ更新: apk upgrade で全パッケージを更新
 # 🧹 クリーンアップ: キャッシュを削除してイメージサイズを削減
+ARG CACHEBUST=1
+RUN echo "Cache bust: $CACHEBUST"
 RUN set -eux; \
     if command -v apk >/dev/null 2>&1; then \
         echo "✓ Alpine Linux detected - applying security updates..."; \
@@ -25,4 +28,3 @@ RUN set -eux; \
     else \
         echo "⚠️  Not Alpine Linux - skipping apk upgrade"; \
     fi
-# --- COMMON HARDENING END ---
